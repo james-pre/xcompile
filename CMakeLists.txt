@@ -19,7 +19,7 @@ find_path(CLANG_INCLUDE_DIR
 )
 
 find_library(CLANG_LIB
-	NAMES clang-21 libclang libclang.so.21 libclang.so.21.1
+	NAMES clang libclang libclang.so
 	PATHS ${CLANG_PREFIX_PATHS}
 	PATH_SUFFIXES lib lib64
 )

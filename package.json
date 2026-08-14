@@ -48,16 +48,16 @@
 		]
 	},
 	"dependencies": {
-		"@types/node": "^24.3.0",
-		"commander": "^14.0.0",
-		"memium": "^0.4.4",
+		"@types/node": "^26.2.0",
+		"commander": "^15.0.0",
+		"memium": "^1.0.0",
 		"node-addon-api": "^8.5.0"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
 		"cmake-js": "^8.0.0",
 		"eslint": "^10.1.0",
-		"globals": "^15.13.0",
+		"globals": "^17.11.0",
 		"prettier": "^3.4.2",
 		"tsx": "^4.19.2",
 		"typedoc": "^0.28.18",
@@ -71,5 +71,8 @@
 		"tabWidth": 4,
 		"printWidth": 120,
 		"arrowParens": "avoid"
+	},
+	"allowScripts": {
+		"esbuild": true
 	}
 }
