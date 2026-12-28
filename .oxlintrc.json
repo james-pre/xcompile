@@ -1,0 +1,11 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"extends": ["./node_modules/utilium/oxlint.json"],
+	"rules": {
+		"typescript/no-base-to-string": "off",
+		"typescript/no-empty-object-type": "off",
+		"typescript/no-explicit-any": "off",
+		"typescript/no-unsafe-call": "off",
+		"typescript/only-throw-error": "off"
+	}
+}

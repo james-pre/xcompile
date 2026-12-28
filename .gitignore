@@ -8,6 +8,7 @@ docs
 .*
 !.vscode
 !.gitignore
+!.oxlintrc.json
 !.github
 !.gitattributes
 !.editorconfig
