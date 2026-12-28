@@ -16,26 +16,26 @@ function _baseType(typename: string): string {
 	return typename.replaceAll(' ', '_');
 }
 
-function emitType(type: xir.Type, namespace?: string): string {
+function emitType(type: xir.Type): string {
 	switch (type.kind) {
 		case 'plain':
 			return _baseType(type.text);
 		case 'array':
 			return type.length === null
-				? emitType(type.element, namespace) + '[]'
-				: `ConstArray<${emitType(type.element, namespace)}, ${type.length}>`;
+				? emitType(type.element) + '[]'
+				: `ConstArray<${emitType(type.element)}, ${type.length}>`;
 		case 'ref':
-			return `${type.restricted ? '/* restricted */' : ''} Ref<${emitType(type.to, namespace)}>`;
+			return `${type.restricted ? '/* restricted */' : ''} Ref<${emitType(type.to)}>`;
 		case 'function':
 			return `((${type.args.map((param, i) => `_${i}: ${emitType(param)}`).join(', ')}) => ${emitType(type.returns)})`;
 		case 'qual':
 			return type.qualifier == 'const'
-				? `Readonly<${emitType(type.inner, namespace)}>`
-				: `/* ${type.qualifier} */ ${emitType(type.inner, namespace)}`;
+				? `Readonly<${emitType(type.inner)}>`
+				: `/* ${type.qualifier} */ ${emitType(type.inner)}`;
 		case 'namespaced':
-			return emitType(type.inner, namespace);
+			return emitType(type.inner);
 		case 'typeof':
-			return `$typeof<${emitType(type.target, namespace)}>`;
+			return `$typeof<${emitType(type.target)}>`;
 	}
 }
 
